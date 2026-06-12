@@ -1,0 +1,73 @@
+# Dependencias
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+*.egg
+.venv/
+venv/
+env/
+
+# Compilación y salida
+dist/
+build/
+*.o
+*.so
+*.dll
+*.exe
+*.out
+
+# IDE y editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.env.local
+.env.*.local
+
+# Archivos de configuración local
+.env
+.env.development
+.env.production
+config.local.js
+settings.local.json
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+
+# Archivos temporales
+tmp/
+temp/
+*.tmp
+*.cache
+
+# Base de datos
+*.db
+*.sqlite
+*.sqlite3
+
+# Archivos del sistema operativo
+Thumbs.db
+.DS_Store
+.Spotlight-V100
+.Trashes
+
+# Archivos locales de prueba
+test_output/
+coverage/
+.nyc_output/
+
+# Contenedores
+.docker/
+docker-compose.override.yml
+
+# Archivos de secretos
+.secrets/
+secrets/
+credentials.json

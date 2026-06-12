@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Solicitud de Adquisiciones</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Toastr Notifications -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#inicio">
+                <i class="fas fa-boxes"></i> Sistema de Adquisiciones
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inicio"><i class="fas fa-home"></i> Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#articulos"><i class="fas fa-cube"></i> Artículos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#requerimientos"><i class="fas fa-clipboard-list"></i> Requerimientos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#proveedores"><i class="fas fa-industry"></i> Proveedores</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#reportes"><i class="fas fa-chart-bar"></i> Reportes</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="container-fluid mt-4 mb-5">
+        
+        <!-- INICIO -->
+        <section id="inicio" class="section-content">
+            <div class="row">
+                <div class="col-md-12">
+                    <h1 class="display-4 mb-4">
+                        <i class="fas fa-box-open text-primary"></i> Sistema de Solicitud de Adquisiciones
+                    </h1>
+                    <p class="lead">Gestione artículos, cree requerimientos, cargue precios de proveedores y genere reportes.</p>
+                </div>
+            </div>
+
+            <!-- CARDS DE ACCESO RÁPIDO -->
+            <div class="row mt-5">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card h-100 shadow-sm card-hover">
+                        <div class="card-body text-center">
+                            <i class="fas fa-cube card-icon text-primary"></i>
+                            <h5 class="card-title mt-3">Gestión de Artículos</h5>
+                            <p class="card-text">Carga, edita y elimina artículos. Importa desde Excel.</p>
+                            <a href="#articulos" class="btn btn-primary btn-sm">Ir a Artículos</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card h-100 shadow-sm card-hover">
+                        <div class="card-body text-center">
+                            <i class="fas fa-clipboard-list card-icon text-success"></i>
+                            <h5 class="card-title mt-3">Crear Requerimientos</h5>
+                            <p class="card-text">Selecciona artículos y cantidades para crear requerimientos.</p>
+                            <a href="#requerimientos" class="btn btn-success btn-sm">Ir a Requerimientos</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card h-100 shadow-sm card-hover">
+                        <div class="card-body text-center">
+                            <i class="fas fa-industry card-icon text-info"></i>
+                            <h5 class="card-title mt-3">Proveedores</h5>
+                            <p class="card-text">Carga precios de proveedores para cada requerimiento.</p>
+                            <a href="#proveedores" class="btn btn-info btn-sm">Ir a Proveedores</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card h-100 shadow-sm card-hover">
+                        <div class="card-body text-center">
+                            <i class="fas fa-chart-bar card-icon text-danger"></i>
+                            <h5 class="card-title mt-3">Reportes</h5>
+                            <p class="card-text">Genera reportes en Excel y PDF con todos los detalles.</p>
+                            <a href="#reportes" class="btn btn-danger btn-sm">Ir a Reportes</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 1: ARTÍCULOS -->
+        <section id="articulos" class="section-content mt-5 pt-5">
+            <h2 class="section-title"><i class="fas fa-cube"></i> Sección 1: Gestión de Artículos</h2>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <!-- Botones de acción -->
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#modalNuevoArticulo">
+                                <i class="fas fa-plus"></i> Nuevo Artículo
+                            </button>
+                        </div>
+                        <div class="col-md-4">
+                            <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#modalImportarExcel">
+                                <i class="fas fa-file-excel"></i> Importar Excel
+                            </button>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" id="filtroArticulos" class="form-control" placeholder="Buscar artículo...">
+                        </div>
+                    </div>
+
+                    <!-- Tabla de artículos -->
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover" id="tablaArticulos">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Código SUM</th>
+                                    <th>Código</th>
+                                    <th>Descripción</th>
+                                    <th>Especificaciones</th>
+                                    <th>Presentación</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cuerpoTablaArticulos">
+                                <!-- Se llena dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: REQUERIMIENTOS -->
+        <section id="requerimientos" class="section-content mt-5 pt-5">
+            <h2 class="section-title"><i class="fas fa-clipboard-list"></i> Sección 2: Crear Requerimientos</h2>
+            
+            <div class="row">
+                <!-- Crear nuevo requerimiento -->
+                <div class="col-lg-6">
+                    <div class="card mb-4">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0">Crear Nuevo Requerimiento</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="formNuevoRequerimiento">
+                                <div class="mb-3">
+                                    <label for="nombreRequerimiento" class="form-label">Nombre</label>
+                                    <input type="text" class="form-control" id="nombreRequerimiento" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="descripcionRequerimiento" class="form-label">Descripción</label>
+                                    <textarea class="form-control" id="descripcionRequerimiento" rows="3"></textarea>
+                                </div>
+
+                                <h6 class="mt-4">Seleccionar Artículos</h6>
+                                <div id="selectoresArticulos"></div>
+
+                                <button type="button" class="btn btn-secondary btn-sm mb-3" id="btnAgregarArticulo">
+                                    <i class="fas fa-plus"></i> Agregar Artículo
+                                </button>
+
+                                <div class="mb-3">
+                                    <h6>Artículos Seleccionados</h6>
+                                    <div id="listaArticulosSeleccionados" class="list-group">
+                                        <!-- Se llena dinámicamente -->
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-success w-100">
+                                    <i class="fas fa-check"></i> Crear Requerimiento
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lista de requerimientos -->
+                <div class="col-lg-6">
+                    <div class="card mb-4">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="mb-0">Requerimientos Creados</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="list-group" id="listaRequerimientos">
+                                <!-- Se llena dinámicamente -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: PROVEEDORES -->
+        <section id="proveedores" class="section-content mt-5 pt-5">
+            <h2 class="section-title"><i class="fas fa-industry"></i> Sección 3: Gestión de Proveedores</h2>
+            
+            <div class="row">
+                <!-- Seleccionar requerimiento -->
+                <div class="col-lg-4">
+                    <div class="card mb-4">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="mb-0">Seleccionar Requerimiento</h5>
+                        </div>
+                        <div class="card-body">
+                            <select id="requerimientoSeleccionado" class="form-select mb-3">
+                                <option value="">-- Seleccionar requerimiento --</option>
+                            </select>
+                            
+                            <button class="btn btn-info w-100" id="btnCargarProveedores">
+                                <i class="fas fa-download"></i> Cargar Proveedores
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agregar nuevo proveedor -->
+                <div class="col-lg-4">
+                    <div class="card mb-4">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0">Agregar Nuevo Proveedor</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="formNuevoProveedor">
+                                <div class="mb-3">
+                                    <label for="nombreProveedor" class="form-label">Nombre</label>
+                                    <input type="text" class="form-control" id="nombreProveedor" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="cuitProveedor" class="form-label">CUIT</label>
+                                    <input type="text" class="form-control" id="cuitProveedor" placeholder="XX-XXXXXXXX-X" required>
+                                </div>
+                                <button type="submit" class="btn btn-success w-100">
+                                    <i class="fas fa-plus"></i> Crear Proveedor
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lista de proveedores -->
+                <div class="col-lg-4">
+                    <div class="card mb-4">
+                        <div class="card-header bg-warning text-dark">
+                            <h5 class="mb-0">Proveedores del Requerimiento</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="listaProveedoresRequerimiento" class="list-group">
+                                <!-- Se llena dinámicamente -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agregar precios -->
+            <div class="card mt-4">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">Cargar Precios por Proveedor</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <select id="proveedorSeleccionado" class="form-select">
+                                <option value="">-- Seleccionar proveedor --</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="table-responsive mt-3">
+                        <table class="table table-bordered" id="tablaArticulosPrecios">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Descripción</th>
+                                    <th>Especificaciones</th>
+                                    <th>Precio Unitario</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cuerpoTablaPrecios">
+                                <!-- Se llena dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: REPORTES -->
+        <section id="reportes" class="section-content mt-5 pt-5">
+            <h2 class="section-title"><i class="fas fa-chart-bar"></i> Sección 4: Generar Reportes</h2>
+            
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card mb-4">
+                        <div class="card-header bg-danger text-white">
+                            <h5 class="mb-0">Seleccionar Requerimiento para Reportes</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <select id="requerimientoReportes" class="form-select mb-3">
+                                        <option value="">-- Seleccionar requerimiento --</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row" id="botonesReportes" style="display:none;">
+                                <div class="col-md-3">
+                                    <button class="btn btn-primary w-100 mb-2" id="btnDescargarPlanillaTotales">
+                                        <i class="fas fa-file-excel"></i> Planilla Total
+                                    </button>
+                                </div>
+                                <div class="col-md-3">
+                                    <button class="btn btn-info w-100 mb-2" id="btnDescargarRequerimiento">
+                                        <i class="fas fa-file-excel"></i> Requerimiento
+                                    </button>
+                                </div>
+                                <div class="col-md-3">
+                                    <button class="btn btn-success w-100 mb-2" id="btnDescargarDetallesTecnicos">
+                                        <i class="fas fa-file-excel"></i> Detalles Técnicos
+                                    </button>
+                                </div>
+                                <div class="col-md-3">
+                                    <button class="btn btn-danger w-100 mb-2" id="btnGenerarNotaSolicitud">
+                                        <i class="fas fa-file-pdf"></i> Nota de Solicitud (PDF)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Previsualización de reportes -->
+            <div class="card mt-4">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">Previsualización de Datos</h5>
+                </div>
+                <div class="card-body">
+                    <div id="previewReportes">
+                        <p class="text-muted">Selecciona un requerimiento para ver la previsualización</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- MODALES -->
+    
+    <!-- Modal: Nuevo Artículo -->
+    <div class="modal fade" id="modalNuevoArticulo" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">Crear Nuevo Artículo</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formNuevoArticulo">
+                        <div class="mb-3">
+                            <label for="codigoSUM" class="form-label">Código SUM *</label>
+                            <input type="text" class="form-control" id="codigoSUM" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="codigo" class="form-label">Código</label>
+                                    <input type="text" class="form-control" id="codigo">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="rubro" class="form-label">Rubro</label>
+                                    <input type="text" class="form-control" id="rubro">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="clase" class="form-label">Clase</label>
+                                    <input type="text" class="form-control" id="clase">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="item" class="form-label">Item</label>
+                                    <input type="text" class="form-control" id="item">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="descripcion" class="form-label">Descripción</label>
+                            <textarea class="form-control" id="descripcion" rows="2"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="especificaciones" class="form-label">Especificaciones Técnicas</label>
+                            <textarea class="form-control" id="especificaciones" rows="3"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="presentacion" class="form-label">Presentación</label>
+                            <input type="text" class="form-control" id="presentacion">
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">
+                            <i class="fas fa-save"></i> Guardar Artículo
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Importar Excel -->
+    <div class="modal fade" id="modalImportarExcel" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Importar Artículos desde Excel</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formImportarExcel">
+                        <div class="mb-3">
+                            <label for="archivoExcel" class="form-label">Seleccionar archivo Excel</label>
+                            <input type="file" class="form-control" id="archivoExcel" accept=".xlsx, .xls" required>
+                            <small class="form-text text-muted">
+                                El archivo debe contener las columnas: Código SUM, Código, Rubro, Clase, Item, Descripción, Especificaciones, Presentación
+                            </small>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-upload"></i> Importar
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/articulos.js"></script>
+    <script src="js/requerimientos.js"></script>
+    <script src="js/proveedores.js"></script>
+    <script src="js/reportes.js"></script>
+</body>
+</html>
